@@ -1,0 +1,65 @@
+:root{
+  --ink:#1b2a4a; --parchment:#faf6ee; --parchment-2:#f1ead9;
+  --gold:#b8863b; --gold-dim:#d9c08f;
+  --rule:#d8cfbe; --text:#2a2520; --muted:#6b6355;
+  --good:#3e6b4f; --bad:#a3423a;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--parchment);color:var(--text);font-family:'Inter',sans-serif;line-height:1.5;}
+h1,h2,h3{font-family:'Source Serif 4',serif;margin:0;color:var(--ink);}
+a{color:var(--ink);}
+header.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding:18px 24px;}
+header.top .mark{display:flex;align-items:baseline;gap:8px;}
+header.top .glyph{font-family:'Source Serif 4',serif;font-style:italic;font-size:24px;color:var(--gold);}
+header.top h1{font-size:22px;}
+header.top .tag{font-size:13px;color:var(--muted);}
+nav.topnav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;}
+nav.topnav a{font-size:13px;font-weight:600;text-decoration:none;color:var(--muted);}
+nav.topnav a:hover{color:var(--ink);}
+.app{max-width:960px;margin:0 auto;padding:28px 20px 60px;}
+.card{background:var(--parchment-2);border:1px solid var(--rule);padding:22px;margin-bottom:18px;}
+.card h2{font-size:19px;margin-bottom:14px;}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px;}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--rule);background:var(--parchment);color:var(--text);font-family:'Inter';font-size:14px;margin-bottom:12px;}
+.row{display:flex;gap:12px;flex-wrap:wrap;}
+.row > *{flex:1;min-width:160px;}
+.btn{display:inline-block;background:var(--ink);color:var(--parchment);border:none;padding:10px 18px;font-family:'Inter';font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;}
+.btn.gold{background:var(--gold);}
+.btn.outline{background:transparent;border:1px solid var(--ink);color:var(--ink);}
+.btn.danger{background:transparent;border:1px solid var(--bad);color:var(--bad);}
+table{width:100%;border-collapse:collapse;margin-top:6px;}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);font-size:14px;}
+th{color:var(--muted);font-weight:600;font-size:12px;}
+.pill{display:inline-block;padding:2px 9px;font-size:12px;border:1px solid var(--gold-dim);color:var(--ink);}
+.empty{color:var(--muted);font-size:14px;padding:10px 0;}
+.score-input{width:90px;}
+.muted{color:var(--muted);}
+.flash{padding:10px 14px;margin-bottom:16px;border:1px solid var(--rule);font-size:14px;}
+.flash-error{border-color:var(--bad);color:var(--bad);}
+.flash-ok{border-color:var(--good);color:var(--good);}
+.login-wrap{max-width:380px;margin:40px auto 0;}
+
+.report{background:var(--parchment-2);border:2px solid var(--ink);padding:30px;position:relative;overflow:hidden;}
+.watermark-img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:55%;max-height:55%;opacity:.08;pointer-events:none;z-index:0;}
+.report-head,.student-line,.report table,.summary-box,.remark{position:relative;z-index:1;}
+.report-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px;}
+.school-id{display:flex;align-items:center;gap:14px;}
+.badge-img{height:50px;}
+.school{font-size:22px;font-weight:700;font-family:'Source Serif 4',serif;color:var(--ink);}
+.meta{text-align:right;font-size:13px;color:var(--muted);}
+.student-line{display:flex;gap:16px;align-items:center;margin-bottom:16px;font-size:14px;}
+.student-photo{width:64px;height:64px;object-fit:cover;border:1px solid var(--rule);}
+.grade-good{color:var(--good);font-weight:600;}
+.grade-bad{color:var(--bad);font-weight:600;}
+.summary-box{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap;}
+.summary-box div{border:1px solid var(--rule);padding:12px 18px;text-align:center;}
+.summary-box .num{font-family:'Source Serif 4',serif;font-size:24px;color:var(--ink);display:block;}
+.summary-box .lab{font-size:12px;color:var(--muted);}
+.remark{margin-top:18px;font-size:14px;}
+
+@media print{
+  .no-print{display:none !important;}
+  body{background:#fff;}
+  .app{padding:0;max-width:none;}
+  .report{border:none;padding:0;}
+}
