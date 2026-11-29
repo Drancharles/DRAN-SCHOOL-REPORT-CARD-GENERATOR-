@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}School settings{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>School settings</h2>
+  <form method="post" enctype="multipart/form-data">
+    <label>School name</label>
+    <input type="text" name="school_name" value="{{ logged_in_user.school_name }}">
+    <label>School badge / logo (optional)</label>
+    <input type="file" name="badge" accept="image/*">
+    {% if logged_in_user.badge_filename %}
+    <div style="margin:10px 0;">
+      <img src="{{ url_for('static', filename='uploads/badges/' + logged_in_user.badge_filename) }}" alt="Current badge" style="height:70px;">
+      <div class="muted" style="font-size:12px;">Current badge — upload a new file to replace it.</div>
+    </div>
+    {% endif %}
+
+    <label>Watermark image (optional)</label>
+    <input type="file" name="watermark" accept="image/*">
+    <p class="muted" style="font-size:12px;margin-top:-8px;">A single faint logo/crest centered behind the content.</p>
+    {% if logged_in_user.watermark_filename %}
+    <div style="margin:10px 0;display:flex;align-items:center;gap:14px;">
+      <img src="{{ url_for('static', filename='uploads/watermarks/' + logged_in_user.watermark_filename) }}" alt="Current watermark" style="height:70px;opacity:.5;">
+      <label style="display:flex;align-items:center;gap:6px;margin:0;">
+        <input type="checkbox" name="remove_watermark" value="1" style="width:auto;margin:0;">
+        Remove image watermark
+      </label>
+    </div>
+    {% endif %}
+
+    <label>Watermark text (optional)</label>
+    <input type="text" name="watermark_text" placeholder="e.g. DRAN SCHOOL — OFFICIAL" value="{{ logged_in_user.watermark_text or '' }}">
+    <p class="muted" style="font-size:12px;margin-top:-8px;">Repeated faintly across the whole report card, like an official document watermark. Can be used together with or instead of the image.</p>
+    {% if logged_in_user.watermark_text %}
+    <label style="display:flex;align-items:center;gap:6px;margin:0 0 12px;">
+      <input type="checkbox" name="remove_watermark_text" value="1" style="width:auto;margin:0;">
+      Remove text watermark
+    </label>
+    {% endif %}
+
+    <button class="btn gold" type="submit">Save</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <div class="card">
+    <h2>Create an account</h2>
+    <p class="muted" style="font-size:13px;margin-bottom:14px;">You need a registration code from an admin to sign up. Codes begin with BUS-.</p>
+    <form method="post">
+      <label>Registration code</label>
+      <input type="text" name="code" placeholder="BUS-XXXXXX" required>
+      <label>School name</label>
+      <input type="text" name="school_name" placeholder="e.g. Greenfield Academy">
+      <label>Contact phone or email</label>
+      <input type="text" name="contact_info" placeholder="e.g. +256..." required>
+      <p class="muted" style="font-size:12px;margin-top:-8px;margin-bottom:12px;">Used only if you forget your login details, so the admin can reach you.</p>
+      <label>Choose a username</label>
+      <input type="text" name="username" required>
+      <label>Choose a password</label>
+      <input type="password" name="password" required>
+      <label>Confirm password</label>
+      <input type="password" name="confirm" required>
+      <button class="btn gold" type="submit" style="width:100%;">Create account</button>
+    </form>
+    <p class="muted" style="margin-top:14px;font-size:13px;">
+      Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a>
+    </p>
+    <p class="muted" style="margin-top:10px;font-size:13px;">
+      Forgot your account or need a registration code? Contact: 256740736550 / 256756222160
+    </p>
+  </div>
+</div>
+{% endblock %}

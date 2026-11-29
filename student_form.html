@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }} — scores{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ student.name }} <span class="pill">{{ student.level_class or '—' }}</span></h2>
+  {% if not subjects %}
+  <div class="empty">Add subjects first before entering scores.</div>
+  {% else %}
+  <form method="post">
+    <label>Registration/admission number</label>
+    <input type="text" name="reg_number" placeholder="e.g. STU-0012" value="{{ student.reg_number or '' }}">
+    {% for subj in subjects %}
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+      <label style="width:160px;margin:0;">{{ subj.name }} <span class="pill">/{{ subj.max_score }}</span></label>
+      <input class="score-input" type="number" step="any" min="0" max="{{ subj.max_score }}"
+             name="score_{{ subj.id }}" value="{{ existing.get(subj.id, '') }}">
+    </div>
+    {% endfor %}
+    <label style="margin-top:10px;">Teacher's remark</label>
+    <textarea name="remark" rows="3" style="width:100%;padding:9px;border:1px solid var(--rule);background:var(--parchment);font-family:'Inter';font-size:14px;">{{ student.remark or '' }}</textarea>
+    <button class="btn gold" type="submit" style="margin-top:12px;">Save scores</button>
+  </form>
+  {% endif %}
+  <p style="margin-top:16px;"><a class="btn outline" href="{{ url_for('main.report_card', student_id=student.id) }}">View report card</a></p>
+</div>
+{% endblock %}
