@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:18px;">Welcome, {{ logged_in_user.username }}</h2>
+<div class="summary-box">
+  <div><span class="num">{{ student_count }}</span><span class="lab">Students</span></div>
+  <div><span class="num">{{ subject_count }}</span><span class="lab">Subjects</span></div>
+</div>
+<div class="row" style="margin-top:22px;">
+  <a class="btn" href="{{ url_for('main.subjects') }}">Manage subjects</a>
+  <a class="btn" href="{{ url_for('main.students') }}">Manage students</a>
+  <a class="btn outline" href="{{ url_for('main.school_settings') }}">School settings (badge, name)</a>
+</div>
+{% endblock %}

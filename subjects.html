@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Subjects{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Add a subject</h2>
+  <form method="post" action="{{ url_for('main.subjects') }}">
+    <div class="row">
+      <div><label>Subject name</label><input type="text" name="name" placeholder="e.g. Mathematics" required></div>
+      <div><label>Maximum score</label><input type="number" name="max_score" value="100"></div>
+    </div>
+    <button class="btn" type="submit">Add subject</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Subjects ({{ subjects|length }})</h2>
+  {% if not subjects %}
+  <div class="empty">No subjects yet. Add one above.</div>
+  {% else %}
+  <table>
+    <tr><th>Subject</th><th>Max score</th><th></th></tr>
+    {% for s in subjects %}
+    <tr>
+      <td>{{ s.name }}</td>
+      <td>{{ s.max_score }}</td>
+      <td style="text-align:right;">
+        <form method="post" action="{{ url_for('main.delete_subject', subject_id=s.id) }}" onsubmit="return confirm('Remove this subject?');">
+          <button class="btn danger" style="padding:5px 10px;font-size:12px;">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

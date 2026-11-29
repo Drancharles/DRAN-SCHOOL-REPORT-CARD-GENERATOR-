@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }} — report card{% endblock %}
+{% block content %}
+<div class="report">
+  {% if logged_in_user.watermark_filename %}
+  <img class="watermark-img" src="{{ url_for('static', filename='uploads/watermarks/' + logged_in_user.watermark_filename) }}" alt="">
+  {% endif %}
+  <div class="report-head">
+    <div class="school-id">
+      {% if logged_in_user.badge_filename %}
+      <img src="{{ url_for('static', filename='uploads/badges/' + logged_in_user.badge_filename) }}" alt="School badge" class="badge-img">
+      {% endif %}
+      <div class="school">{{ logged_in_user.school_name }}</div>
+    </div>
+    <div class="meta">Report Card<br>{{ student.created_at.strftime('%d %b %Y') if student.created_at else '' }}</div>
+  </div>
+
+  <div class="student-line">
+    {% if student.photo_filename %}
+    <img src="{{ url_for('static', filename='uploads/students/' + student.photo_filename) }}" alt="" class="student-photo">
+    {% endif %}
+    <div>
+      <div><strong>Student:</strong> {{ student.name }}</div>
+      <div><strong>Level/Class:</strong> {{ student.level_class or '—' }}</div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Subject</th><th>Score</th><th>Percentage</th><th>Grade</th></tr>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.subject.name }}</td>
+      <td>{{ row.value if row.value is not none else '—' }} / {{ row.subject.max_score }}</td>
+      <td>{{ '%.1f'|format(row.pct) + '%' if row.pct is not none else '—' }}</td>
+      <td class="{{ 'grade-good' if row.good else ('grade-bad' if row.good is not none else '') }}">{{ row.letter or '—' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div class="summary-box">
+    <div><span class="num">{{ '%.1f'|format(avg_pct) + '%' if avg_pct is not none else '—' }}</span><span class="lab">Average</span></div>
+    <div><span class="num {{ 'grade-good' if overall_good else ('grade-bad' if overall_good is not none else '') }}">{{ overall_letter or '—' }}</span><span class="lab">Overall grade</span></div>
+    <div><span class="num">{{ scored_count }}/{{ total_count }}</span><span class="lab">Subjects scored</span></div>
+  </div>
+
+  {% if student.remark %}
+  <div class="remark"><strong>Teacher's remark:</strong> {{ student.remark }}</div>
+  {% endif %}
+</div>
+
+<button class="btn gold no-print" style="margin-top:16px;" onclick="window.print()">Print / save as PDF</button>
+{% endblock %}
